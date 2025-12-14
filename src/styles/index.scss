@@ -1,0 +1,44 @@
+@use "./base/clearDefault.scss" as *;
+@use "./base/colors.scss" as *;
+@use "./base/mixins.scss" as *;
+@use "./base/typografy.scss" as *;
+
+@import "~bootstrap";
+$theme-colors: (
+  "primary": $primary-100,
+  "secondary": $accent-100
+);
+
+
+
+header {
+  height: 3rem;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: $font;
+}
+
+body {
+  background-color: $bg-100 ;
+}
+
+
+footer {
+  background-color: blueviolet;
+  color: white;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+main {
+  flex-grow: 1;
+}
+
+header img {
+  height: 3rem;
+}
+
