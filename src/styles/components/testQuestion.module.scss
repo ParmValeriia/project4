@@ -1,3 +1,4 @@
+@use"../base/colors.scss" as colors;    
 @import "~bootstrap";
 
 
@@ -32,4 +33,17 @@
         }
     }
 
+    &.btns {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    & button {
+        background-color: colors.$primary-100;
+        color: colors.$bg-100;
+    
+        &disabled {
+            background-color: colors.$primary-300;
+        }
+    }
 }
