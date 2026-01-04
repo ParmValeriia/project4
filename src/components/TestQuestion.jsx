@@ -15,9 +15,13 @@ export default class TextQuestion extends Component {
 
 
     componentDidMount(){
+
         this.interval = setInterval(()=>{
             this.setState((prev)=>({...prev, time: prev.time - 1}))
-        },1000)
+            if(this.state.time <= 0){
+                this.props.stop(this.state.userAnswers)
+            }
+        },1000);
     }
 
     componentWillUnmount(){
@@ -71,7 +75,7 @@ export default class TextQuestion extends Component {
                     <button onClick={() => this.props.prev()} disabled={this.props.questionId == 1}>Previous</button>
                     <button onClick={() => this.props.next()} disabled={this.props.questionId == this.props.count}>Next</button>
                 </div>
-                <button onClick={() => this.props.stop()}>Stop Quiz</button>
+                <button onClick={() => this.props.stop(this.state.userAnswers)}>Stop Quiz</button>
             </div>
         );
     }

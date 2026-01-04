@@ -3,6 +3,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import TextQuestion from './components/TestQuestion'
 import StartQuiz from './components/StartQuiz'
+import QuizResults from './components/QuizResults'
 
 export default class App extends Component {
   constructor(props) {
@@ -10,6 +11,8 @@ export default class App extends Component {
     this.state = {
       isQuizStarted: false,
       questionNumber: 0,
+      userAnswers: [],
+      showResults: false
 
     };
 
@@ -17,7 +20,8 @@ export default class App extends Component {
     this.nextQuestion = this.nextQuestion.bind(this)
     this.prevQuestion = this.prevQuestion.bind(this)
     this.stopQuiz = this.stopQuiz.bind(this)
-   
+    this.tryAgain = this.tryAgain.bind(this)
+
   }
   StartQuiz() {
     this.setState({ isQuizStarted: true })
@@ -32,11 +36,20 @@ export default class App extends Component {
   prevQuestion() {
     if (this.state.questionNumber > 0)
       this.setState({ questionNumber: this.state.questionNumber - 1 });
-}
-    stopQuiz(){
-      this.setState({isQuizStarted: false})
-    }
-  
+  }
+
+  tryAgain() {
+    this.setState({ showResults: false })
+    this.setState({ userAnswers: [] })
+    this.setState({ questionNumber: 0 })
+    this.setState({ isQuizStarted: false })
+  }
+  stopQuiz(answers) {
+    this.setState({ isQuizStarted: false })
+    this.setState({ userAnswers: answers })
+    this.setState({ showResults: true })
+  }
+
 
 
   quiz1 = {
@@ -102,6 +115,14 @@ export default class App extends Component {
               count={this.quiz1.questions.length}
               time={this.quiz1.time}
 
+            />
+          ) : this.state.showResults ? (
+            <QuizResults name={this.quiz1.quizName}
+              result={this.state.userAnswers.length}
+              count={this.quiz1.questions.length}
+              tryAgain={this.tryAgain}
+              info={this.quiz1}
+              results = {this.state.userAnswers}
             />
           ) : (
             <StartQuiz
